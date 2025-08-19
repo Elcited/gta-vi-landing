@@ -7,8 +7,7 @@ import { useMaskSettings } from '../../constants/index';
 gsap.registerPlugin(ScrollTrigger);
 
 function Hero() {
-  const { initialMaskPos, initialMaskSize, maskPos, maskSize } =
-    useMaskSettings();
+  const { initialMaskPos, initialMaskSize, maskSize } = useMaskSettings();
 
   useGSAP(() => {
     gsap.set('.mask-wrapper', {
@@ -27,7 +26,7 @@ function Hero() {
         trigger: '.hero-section',
         start: 'top top',
         end: '+=200%',
-        scrub: true,
+        scrub: 2.5,
         pin: true,
       },
     });
@@ -43,7 +42,7 @@ function Hero() {
       .to(
         '.mask-wrapper',
         {
-          maskSize: maskSize,
+          maskSize,
           ease: 'power1.inOut',
         },
         '<'
@@ -56,7 +55,7 @@ function Hero() {
         {
           opacity: 1,
           onComplete: () => {
-            gsap.to(',overlay-logo', { opacity: 0 });
+            gsap.to('.overlay-logo', { opacity: 0 });
           },
         },
         '<'
@@ -67,7 +66,7 @@ function Hero() {
           duration: 1,
           ease: 'power1.inOut',
           maskImage:
-            'radial-gradient(circle at 50% 0vh, black 50%,transparent 100%)',
+            'radial-gradient(circle at 50% 0vh, black 50%, transparent 100%)',
         },
         '<'
       );
